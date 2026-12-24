@@ -34,9 +34,9 @@
   if (SITE.certNo) $("#certNo").textContent = " 인정번호 " + SITE.certNo;
   if (SITE.operator) $("#operator").textContent = "· 판매·운영 " + SITE.operator;
   var d = [];
-  if (SITE.telMaterial) d.push("자재 견적 <b>" + SITE.telMaterial + "</b>");
+  if (SITE.telMaterial) d.push((SITE.telInstall ? "자재 견적" : "견적·시공 상담") + ' <b><a href="tel:' + SITE.telMaterial.replace(/-/g,"") + '">' + SITE.telMaterial + "</a></b>");
   if (SITE.telInstall) d.push("시공 상담 <b>" + SITE.telInstall + "</b>");
-  if (SITE.email) d.push("이메일 <b>" + SITE.email + "</b>");
+  if (SITE.email) d.push('이메일 <b><a href="mailto:' + SITE.email + '">' + SITE.email + "</a></b>");
   $("#direct").innerHTML = d.join(" &nbsp;·&nbsp; ");
 
   // 문의 전송 (방문자의 메일 프로그램을 엽니다)
