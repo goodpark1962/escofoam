@@ -143,3 +143,38 @@ footer b{color:#cfd2d6}
   .hero{padding:128px 0 72px}
   table{font-size:13.5px}th,td{padding:10px}
 }
+
+/* ===== 모바일 대문: 작업자 사진을 위에 온전히 표시 ===== */
+@media (max-width:768px){
+  .hero{
+    background-image:none;
+    background-color:#14171c;
+    padding:64px 0 64px;
+  }
+  .hero:after,
+  .hero-art{display:none}
+  .hero::before{
+    content:"";
+    display:block;
+    position:relative;
+    inset:auto;
+    width:100%;
+    aspect-ratio:4/3;
+    background:
+      linear-gradient(to bottom,rgba(20,23,28,0) 65%,#14171c 100%),
+      url("../images/hero-spray-m.jpg") 78% center/cover no-repeat;
+    margin-bottom:24px;
+  }
+  .hero .badge{margin-top:0}
+  .hero h1{
+    font-size:clamp(30px,8.5vw,40px);
+    line-height:1.25;
+    word-break:keep-all;
+  }
+  .hero .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin-top:44px;
+  }
+  .hero .stat{background:#14171c}
+}
